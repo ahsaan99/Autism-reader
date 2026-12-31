@@ -1,0 +1,80 @@
+
+{
+  "poem1": {
+    "title": "The Road Not Taken",
+    "author": "Robert Frost",
+    "original_poem": "Two roads diverged in a yellow wood...",
+    "simple_explanation": [
+      {
+        "heading": "Stanza 1",
+        "content": "The speaker finds two paths in a forest and must choose one."
+      },
+      {
+        "heading": "Stanza 2",
+        "content": "The speaker chooses one path, knowing that choices can change the direction of life."
+      }
+    ],
+    "hidden_meanings": [
+      {
+        "phrase": "Two roads",
+        "meaning": "The two roads represent different choices in life."
+      }
+    ],
+    "idioms_and_metaphors": [
+      {
+        "phrase": "Two roads diverged",
+        "meaning": "A metaphor for facing an important decision."
+      }
+    ],
+    "similes": [
+      {
+        "phrase": "No direct simile identified",
+        "meaning": "The poem mainly uses symbolism and metaphor."
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "Diverged",
+        "meaning": "Separated into different directions."
+      }
+    ],
+    "overall_message": "Our choices shape our lives, and we cannot always experience every possible path."
+  },
+
+  "poem2": {
+    "title": "YOUR SECOND POEM",
+    "author": "AUTHOR NAME",
+    "original_poem": "PASTE YOUR POEM HERE",
+    "simple_explanation": [
+      {
+        "heading": "Stanza 1",
+        "content": "WRITE YOUR EXPLANATION HERE"
+      }
+    ],
+    "hidden_meanings": [
+      {
+        "phrase": "EXAMPLE PHRASE",
+        "meaning": "WRITE THE HIDDEN MEANING HERE"
+      }
+    ],
+    "idioms_and_metaphors": [
+      {
+        "phrase": "EXAMPLE",
+        "meaning": "WRITE THE EXPLANATION HERE"
+      }
+    ],
+    "similes": [
+      {
+        "phrase": "EXAMPLE",
+        "meaning": "WRITE THE EXPLANATION HERE"
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "EXAMPLE",
+        "meaning": "WRITE THE DEFINITION HERE"
+      }
+    ],
+    "overall_message": "WRITE THE MAIN MESSAGE HERE"
+  }
+}

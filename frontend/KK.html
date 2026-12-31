@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign Language | Liter-AI</title>
+<meta name="theme-color" content="#15121c">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sign.css">
+</head>
+<body>
+
+<div id="loader">
+  <div class="lbox">
+    <div class="orbs"><div class="orb"></div><div class="orb"></div><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+    <div id="loadMsg">Initializing AI engine...</div>
+    <div id="loadSub">PLEASE WAIT</div>
+    <div id="loadErr"></div>
+  </div>
+</div>
+
+<header class="top">
+  <a class="brand" href="index.html"><i></i><span>Liter-AI</span></a>
+  <div class="tools">
+    <span class="chip ai">AI powered</span>
+    <span class="chip" id="camBadge"><i class="dot"></i><span>Camera off</span></span>
+    <span class="fps" id="fps">-- fps</span>
+    <button class="icon-btn" id="settingsBtn" aria-label="Settings"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    <a class="back" href="index.html">Poems</a>
+  </div>
+  <div id="settings"><div class="body"> 
+    <h3>Settings</h3>
+    <label><span>Hold time to confirm</span><span id="holdVal">600 ms</span></label>
+    <input type="range" id="holdRange" min="300" max="1500" step="50" value="600">
+    <label><span>Speech rate</span><span id="rateVal">1.0x</span></label>
+    <input type="range" id="rateRange" min="0.6" max="1.6" step="0.1" value="1">
+  </div></div>
+</header>
+
+<main class="wrap sk">
+  <div class="intro skintro">
+    <h1>Signs, <em>spoken</em> out loud.</h1>
+    <p>Show a sign to your camera, hold it steady, and Liter-AI turns it into words and speech.</p>
+  </div>
+
+  <div class="grid">
+  <section class="sheet cam" data-tilt data-range="2" style="--c:var(--orange)">
+    <div class="strip z"><b>01</b><span>Camera feed</span></div>
+    <div class="stage z" id="stage" style="--z:20px">
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br brr"></i>
+      <div class="status-pill" id="statusPill">Camera is off</div>
+      <div class="empty" id="empty">
+        <div>
+          <div class="ring"><svg class="icon" viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+          <b id="emptyTitle">Camera is off</b>
+          <span id="emptyText">Press Start camera to begin real-time recognition.</span>
+          <button type="button" class="btn primary big" id="emptyStart">Start camera</button>
+        </div>
+      </div>
+      <div class="readout">
+        <div><div class="g" id="gName" style="color:var(--mute)">No hand</div><div class="t" id="gType"></div></div>
+        <div class="hold"><small><span>HOLD</span><span id="holdPct">0%</span></small><div class="bar"><i id="holdBar"></i></div></div>
+      </div>
+    </div>
+    <div class="camctl z" style="--z:40px">
+      <button class="btn primary" id="startBtn"><svg class="icon" viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span>Start camera</span></button>
+      <button class="btn" id="pauseBtn" disabled><svg class="icon" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span>Pause detection</span></button>
+      <button class="btn" id="restartBtn" disabled><svg class="icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Restart camera</button>
+    </div>
+    <ol class="howto z" style="--z:25px"><li><b></b>Press Start camera and allow access</li><li><b></b>Show one hand to the camera</li><li><b></b>Hold a sign steady to add the word</li></ol>
+    <div class="glare"></div>
+  </section>
+
+  <aside>
+    <div class="sheet" data-tilt data-range="5" style="--c:var(--mint)">
+      <div class="strip z"><b>02</b><span>Communication</span></div>
+      <div class="body z" style="--z:25px">
+        <div class="sentence" id="sentence"><span class="ph">Confirmed words appear here</span></div>
+        <div class="row">
+          <button class="btn" id="undoBtn"><svg class="icon" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></svg>Undo</button>
+          <button class="btn" id="clearBtn"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Clear</button>
+          <button class="btn on" id="speechBtn"><svg class="icon" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span>Speech on</span></button>
+          <button class="btn" id="replayBtn"><svg class="icon" viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg>Replay</button>
+        </div>
+      </div>
+      <div class="glare"></div>
+    </div>
+
+    <div class="sheet" data-tilt data-range="5" style="--c:var(--pink)">
+      <div class="strip z"><b>03</b><span>Supported gestures</span></div>
+      <div class="body z" style="--z:25px"><div class="glist" id="glist"></div></div>
+      <div class="glare"></div>
+    </div>
+
+    <div class="sheet" data-tilt data-range="5" style="--c:#6a82ff">
+      <div class="strip z"><b>04</b><span>Recent detections</span></div>
+      <div class="body z" style="--z:25px"><div id="hist"></div></div>
+      <div class="glare"></div>
+    </div>
+  </aside>
+  </div>
+</main>
+
+<footer><span id="statusText">Press Start camera, then hold a sign steady to confirm it</span><p>Lesson Bridge. Understanding first, marks second.</p></footer>
+
+<script src="tilt.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

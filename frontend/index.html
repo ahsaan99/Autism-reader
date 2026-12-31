@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiterAI</title>
+<meta name="theme-color" content="#15121c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><i></i><span>Liter-AI</span></a>
+  <a class="back" href="KK.html">Sign language</a>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Poems, <em>explained</em> like a friend would.</h1>
+      <p class="lead">Making learning easier to understand. Snap a photo of any poem and get the meaning, the tricks and the hard words in plain language.</p>
+    </div>
+
+    <div class="stage">
+      <div class="upload-box" data-tilt data-range="10">
+        <h2 class="z">Upload your learning material</h2>
+
+        <label class="pick z" id="pick" for="poemFile">
+          <img id="preview" alt="Selected poem">
+          <strong>Drop a poem photo here</strong>
+          <span class="hint">or click to choose a JPG, PNG or WebP</span>
+          <span id="fileName"></span>
+        </label>
+        <input type="file" id="poemFile" accept="image/jpeg,image/png,image/webp">
+
+        <button class="go z" id="go" type="button" onclick="uploadPoem()">Analyse Poem</button>
+        <div id="status" class="z" role="status" aria-live="polite"></div>
+        <div class="glare"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><p>Lesson Bridge. Understanding first, marks second.</p></footer>
+<script src="tilt.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
